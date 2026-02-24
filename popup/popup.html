@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 280px;
+      font-family: -apple-system, sans-serif;
+      background: #0b0f14;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 14px;
+    }
+    h1 { font-size: 14px; margin: 0 0 8px; }
+    .profile { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-radius: 8px; background: #111827; margin-bottom: 8px; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+    .muted { color: rgba(255,255,255,0.6); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Profiles</h1>
+  <div id="profiles"></div>
+  <div class="muted" id="empty">No profiles yet</div>
+  <button class="btn" id="open-options" style="margin-top: 10px; width: 100%;">Manage Profiles</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

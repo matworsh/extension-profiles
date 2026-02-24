@@ -18,6 +18,7 @@
     .profile-card { padding: 10px; border-radius: 8px; background: #111827; margin-bottom: 8px; }
     .muted { font-size: 12px; color: rgba(255,255,255,0.6); }
     .ext-list { margin-top: 6px; font-size: 12px; }
+    .upgrade { margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -30,6 +31,9 @@
 
   <div class="list" id="profile-list"></div>
 
-  <script src="options.js"></script>
+  <button class="upgrade" id="upgrade" style="display:none;">Upgrade for unlimited profiles</button>
+
+  <script src="https://extensionpay.com/extensionpay.js"></script>
+  <script type="module" src="options.js"></script>
 </body>
 </html>

@@ -1,4 +1,8 @@
-﻿async function getEnabledExtensions() {
+﻿import { isPaidUser, openPaywall } from '../libs/extensionpay.js';
+
+const FREE_LIMIT = 2;
+
+async function getEnabledExtensions() {
   const all = await chrome.management.getAll();
   return all.filter((e) => e.enabled && !e.isApp && !e.isTheme).map((e) => ({ id: e.id, name: e.name }));
 }
@@ -7,6 +11,9 @@ async function loadProfiles() {
   const data = await chrome.storage.local.get(['profiles']);
   const profiles = data.profiles || {};
   renderProfiles(profiles);
+
+  const paid = await isPaidUser();
+  document.getElementById('upgrade').style.display = paid ? 'none' : 'block';
 }
 
 function renderProfiles(profiles) {
@@ -31,10 +38,18 @@ function renderProfiles(profiles) {
 document.getElementById('save').addEventListener('click', async () => {
   const name = document.getElementById('profile-name').value.trim();
   if (!name) return;
-  const enabled = await getEnabledExtensions();
 
   const data = await chrome.storage.local.get(['profiles']);
   const profiles = data.profiles || {};
+  const paid = await isPaidUser();
+  const names = Object.keys(profiles);
+
+  if (!paid && names.length >= FREE_LIMIT && !profiles[name]) {
+    openPaywall();
+    return;
+  }
+
+  const enabled = await getEnabledExtensions();
   profiles[name] = {
     extensionIds: enabled.map((e) => e.id),
     extensions: enabled
@@ -52,6 +67,10 @@ document.getElementById('profile-list').addEventListener('click', async (e) => {
   delete profiles[name];
   await chrome.storage.local.set({ profiles });
   loadProfiles();
+});
+
+document.getElementById('upgrade').addEventListener('click', () => {
+  openPaywall();
 });
 
 loadProfiles();

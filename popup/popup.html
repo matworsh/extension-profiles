@@ -15,6 +15,7 @@
     .profile { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-radius: 8px; background: #111827; margin-bottom: 8px; }
     .btn { background: #2563eb; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
     .muted { color: rgba(255,255,255,0.6); font-size: 12px; }
+    .upgrade { margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -22,7 +23,9 @@
   <div id="profiles"></div>
   <div class="muted" id="empty">No profiles yet</div>
   <button class="btn" id="open-options" style="margin-top: 10px; width: 100%;">Manage Profiles</button>
+  <button class="btn upgrade" id="upgrade" style="display:none; width: 100%; background:#10b981; color:#0b0f14;">Upgrade</button>
 
-  <script src="popup.js"></script>
+  <script src="https://extensionpay.com/extensionpay.js"></script>
+  <script type="module" src="popup.js"></script>
 </body>
 </html>
